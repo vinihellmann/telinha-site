@@ -48,6 +48,11 @@ jobs:
           node-version: 24
       - name: Build the presentation page
         working-directory: page
+        env:
+          VITE_SELLER_NAME: ${{ secrets.SELLER_NAME }}
+          VITE_SELLER_DOCUMENT: ${{ secrets.SELLER_DOCUMENT }}
+          VITE_SELLER_ADDRESS: ${{ secrets.SELLER_ADDRESS }}
+          VITE_SELLER_EMAIL: ${{ secrets.SELLER_EMAIL }}
         run: npm ci && npx vite build --config vite.site.config.js
       - name: Build the released app
         working-directory: app

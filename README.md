@@ -7,4 +7,4 @@ Publica [usetelinha.com.br](https://usetelinha.com.br). Aqui só fica o fluxo de
 
 Para publicar: `gh workflow run publish.yml`. Rode também depois de cada lançamento, para o `/app/` acompanhar. Um envio para a `main` daqui só monta o site, sem publicar.
 
-Está pronta a mudança para o Cloudflare: `gh workflow run publish.yml -f place=cloudflare` publica os mesmos arquivos lá, com os segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`. O domínio só muda quando for apontado para lá.
+O site fica no Cloudflare (Worker `telinha`; o `telinha-www` leva o `www` para o endereço principal), com os segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`. `-f place=github` publica no GitHub Pages, que hoje não atende o domínio.

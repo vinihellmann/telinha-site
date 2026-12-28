@@ -17,6 +17,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: tools
+          persist-credentials: false
       - id: release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -46,6 +50,8 @@ jobs:
           mv app/dist page/dist-site/app
           test -s page/dist-site/index.html
           test -s page/dist-site/app/index.html
+      - name: Keep the previous files while old pages are cached
+        run: ./tools/keep-previous.sh https://usetelinha.com.br page/dist-site
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           path: page/dist-site

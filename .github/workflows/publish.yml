@@ -33,13 +33,15 @@ jobs:
         run: echo "tag=$(gh release view --repo vinihellmann/telinha --json tagName --jq .tagName)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: vinihellmann/telinha
+          repository: vinihellmann/telinha-app
+          ssh-key: ${{ secrets.SOURCE_KEY }}
           ref: main
           path: page
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: vinihellmann/telinha
+          repository: vinihellmann/telinha-app
+          ssh-key: ${{ secrets.SOURCE_KEY }}
           ref: ${{ steps.release.outputs.tag }}
           path: app
           persist-credentials: false

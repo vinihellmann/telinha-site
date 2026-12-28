@@ -1,6 +1,6 @@
 # Site da Telinha
 
-Publica [usetelinha.com.br](https://usetelinha.com.br). Aqui só fica o fluxo de publicação; o código está em [vinihellmann/telinha](https://github.com/vinihellmann/telinha).
+Publica [usetelinha.com.br](https://usetelinha.com.br). Aqui só fica o fluxo de publicação; o código está em um repositório privado, lido com a chave `SOURCE_KEY` (só leitura). Os instaladores ficam em [vinihellmann/telinha](https://github.com/vinihellmann/telinha/releases).
 
 - `/`: a página de apresentação, da pasta `site/` da `main`.
 - `/app/`: a Telinha da última versão lançada.

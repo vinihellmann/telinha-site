@@ -6,8 +6,8 @@ on:
       place:
         description: Where to publish
         type: choice
-        options: [github, cloudflare]
-        default: github
+        options: [cloudflare, github]
+        default: cloudflare
   push:
     branches: [main]
 
@@ -93,7 +93,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
-      - run: npx --yes wrangler@4.177.0 deploy
+      - run: |
+          npx --yes wrangler@4.177.0 deploy
+          npx --yes wrangler@4.177.0 deploy --config www/wrangler.jsonc
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

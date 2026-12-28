@@ -2,6 +2,12 @@ name: Publish
 
 on:
   workflow_dispatch:
+    inputs:
+      place:
+        description: Where to publish
+        type: choice
+        options: [github, cloudflare]
+        default: github
   push:
     branches: [main]
 
@@ -56,8 +62,38 @@ jobs:
         with:
           path: page/dist-site
 
+      - run: cp tools/_headers page/dist-site/_headers
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cloudflare
+          path: page/dist-site
+          include-hidden-files: true
+          retention-days: 1
+
+  cloudflare:
+    if: inputs.place == 'cloudflare'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: cloudflare
+          path: page/dist-site
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - run: npx --yes wrangler@4.177.0 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+
   deploy:
-    if: github.event_name == 'workflow_dispatch'
+    if: inputs.place == 'github'
     needs: build
     runs-on: ubuntu-24.04
     permissions:
